@@ -7,9 +7,9 @@
     <Nullable>enable</Nullable>
 
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>2.0.0</AssemblyVersion>
+    <AssemblyVersion>3.0.0</AssemblyVersion>
     <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
-    <AssemblyCopyright>Copyright © 2014-2024 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
+    <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
   </PropertyGroup>
 
   <ItemGroup>
@@ -30,8 +30,8 @@
       <Link>ComPDFKit_Logo.ico</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="..\..\license_key_windows.xml">
-      <Link>license_key_windows.xml</Link>
+    <Content Include="..\..\license_key_dotnet.xml">
+      <Link>license_key_dotnet.xml</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\..\..\Lib\ComPDFKitNative.dll">
@@ -40,7 +40,9 @@
     <Content Include="..\..\..\Lib\ComPDFKitNative.dylib">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="..\..\..\Lib\ComPDFKitNative.so" />
+    <Content Include="..\..\..\Lib\ComPDFKitNative.so">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
   </ItemGroup>
 
 
@@ -50,6 +52,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="13.8.0" />
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.16.0" />
   </ItemGroup>
 </Project>

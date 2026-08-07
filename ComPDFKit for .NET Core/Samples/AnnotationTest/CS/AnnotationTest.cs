@@ -2,10 +2,11 @@
 using ComPDFKit.PDFAnnotation;
 using ComPDFKit.PDFDocument;
 using ComPDFKit.PDFPage;
+using ImageMagick;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using ImageMagick;
+using System.Security;
 
 namespace AnnotationTest
 {
@@ -43,7 +44,7 @@ namespace AnnotationTest
             CPDFDocument annotsDocument = CPDFDocument.InitWithFilePath("Annotations.pdf");
             if (DeleteAnnotations(annotsDocument))
             {
-                Console.WriteLine("Create annots done.");
+                Console.WriteLine("Delete annots done.");
             } 
 
             Console.WriteLine("--------------------");
@@ -173,7 +174,7 @@ namespace AnnotationTest
             using (var image = new MagickImage("SoundAnnot.png"))
             {
                 byte[] byteArray = image.ToByteArray(MagickFormat.Bgra);
-                sound.SetSoundPath(byteArray, image.Width, image.Height, "Bird.wav");
+                sound.SetSoundPath(byteArray, (int)image.Width, (int)image.Height, "Bird.wav");
             }
             sound.UpdateAp();
         }
@@ -254,14 +255,13 @@ namespace AnnotationTest
             using (var image = new MagickImage("ComPDFKit_Logo.ico"))
             {
                 byte[] byteArray = image.ToByteArray(MagickFormat.Bgra);
-                stampAnnotation.SetImageStamp(byteArray, image.Width, image.Height);
+                stampAnnotation.SetImageStamp(byteArray, (int)image.Width, (int)image.Height);
             }
             
             stampAnnotation.SetRect(new CRect(300, 400, 380, 320));
             stampAnnotation.SetTransparency(255);
             stampAnnotation.UpdateAp();
         }
-
 
         private static void CreateLinkAnnotation(CPDFDocument document)
         {

@@ -1,3 +1,40 @@
+*** Release Date: Aug 7, 2026 *** 
+Version 3.0.0
+- New Features
+1. PDF core technology upgrade, more stable and efficient performance.
+2. Added document-level multithreading support: Document-level SDK APIs can now process multiple document instances concurrently across different threads, improving batch-processing performance.
+
+*** Release Date: March 4, 2026 ***
+Version 2.1.0
+- New Features
+Document Compression
+1. Added comprehensive PDF document compression and optimization support via CPDFOptimizeOption.
+2. Supports multiple image compression algorithms: JPEG, JPEG2000, JBIG2, CCITT3/4.
+3. Provides 30+ optimization flags for removing unused resources, cleaning metadata, merging layers, and more.
+4. Includes real-time progress callback with cancellation support.
+
+Text Search
+1. Added full-text search functionality for locating specified text content within PDF documents.
+
+PDF Standard Format Conversion
+1. Expanded PDF/A conversion with full support for converting and detecting PDF standard formats.
+2. Added detailed introduction to PDF standard families: PDF/A, PDF/X, PDF/E, PDF/UA, and PDF/VT.
+3. Added format detail reference covering CPDFStandardFormat, CPDFPartType, and CPDFUALanguage enumerations.
+
+Form Import and Export
+1. Added support for importing and exporting PDF form data (FDF/XFDF formats).
+
+Scanned Document Detection
+1. Added document-level and page-level scanned document detection via CPDFDocument.IsImageDoc() and CPDFPage.IsImagePage().
+
+- Enhancements
+Basic Operations
+1. Enhanced "Open a Document" guide with additional usage details and examples.
+2. Enhanced "Save a Document" guide with expanded save workflow documentation.
+
+Redaction
+1. Improved redaction guide with additional content and clarifications.
+
 *** Release Date: Mar 24, 2024 ***
 Version 2.0.0
 - New Features

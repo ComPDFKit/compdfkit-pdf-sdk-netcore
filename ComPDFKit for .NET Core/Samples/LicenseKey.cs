@@ -9,7 +9,7 @@ public static class SDKLicenseHelper
         try
         {
             XmlDocument xmlDocument = new XmlDocument();
-            xmlDocument.Load("license_key_windows.xml");
+            xmlDocument.Load("license_key_dotnet.xml");
             XmlNode xmlNode = xmlDocument.SelectSingleNode("/license/key");
             if (xmlNode == null)
             {
@@ -30,6 +30,7 @@ public static class SDKLicenseHelper
     {
         if (!LoadNativeLibrary())
             return false;
+
         LicenseErrorCode verifyResult = CPDFSDKVerifier.LicenseVerify(ParseLicenseXML(), false);
         return (verifyResult == LicenseErrorCode.E_LICENSE_SUCCESS);
     }

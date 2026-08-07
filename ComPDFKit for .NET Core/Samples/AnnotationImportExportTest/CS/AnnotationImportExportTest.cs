@@ -12,7 +12,6 @@ namespace AnnotationImportExportTest
 
         static void Main(string[] args)
         {
-
             Console.WriteLine("Running annotation import and export test sample…" + Environment.NewLine);
 
             #region Preparation work

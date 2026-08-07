@@ -102,7 +102,7 @@ namespace BackgroundTest
             using (var image = new MagickImage("ComPDFKit_Logo.ico"))
             {
                 byte[] byteArray = image.ToByteArray(MagickFormat.Bgra);
-                background.SetImage(byteArray, image.Width, image.Height, ComPDFKit.Import.C_Scale_Type.fitCenter);
+                background.SetImage(byteArray, (int)image.Width, (int)image.Height, ComPDFKit.Import.C_Scale_Type.fitCenter);
             }
             background.SetOpacity(128);//0-255
             background.SetScale(1);//1 == 100%

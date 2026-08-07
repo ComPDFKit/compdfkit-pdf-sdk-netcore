@@ -69,8 +69,8 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\..\license_key_windows.xml">
-      <Link>license_key_windows.xml</Link>
+    <None Include="..\..\..\license_key_dotnet.xml">
+      <Link>license_key_dotnet.xml</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <Content Include="..\..\..\..\..\..\x64\ComPDFKitNative.dll">

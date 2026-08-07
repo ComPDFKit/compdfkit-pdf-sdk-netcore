@@ -182,16 +182,16 @@ namespace DigitalSignatureTest
             {
                 byte[] byteArray = image.ToByteArray(MagickFormat.Bgra);
                 signatureConfig.LogoData = byteArray;
-                signatureConfig.LogoHeight = image.Height;
-                signatureConfig.LogoWidth = image.Width;
+                signatureConfig.LogoHeight = (int)image.Height;
+                signatureConfig.LogoWidth = (int)image.Width;
             }
             string filePath = Path.Combine(outputPath, document.FileName + "_Signed.pdf");
-            signatureField.UpdataApWithSignature(signatureConfig);
+            signatureField.UpdateApWithSignature(signatureConfig);
             if (document.WriteSignatureToFilePath(signatureField,
                 filePath,
                 certificatePath, password,
                 location,
-                reason, CPDFSignaturePermissions.CPDFSignaturePermissionsNone))
+                reason))
             {
                 Console.WriteLine("File saved in " + filePath);
                 Console.WriteLine("Create digital signature done.");

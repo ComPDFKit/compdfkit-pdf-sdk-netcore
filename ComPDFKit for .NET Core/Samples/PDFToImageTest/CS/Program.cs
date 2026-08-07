@@ -63,8 +63,8 @@ namespace PDFToImageTest
                 var settings = new MagickReadSettings()
                 {
                     Format = MagickFormat.Bgra,
-                    Width = (int)pageRect.width(),
-                    Height = (int)pageRect.height()
+                    Width = (uint)pageRect.width(),
+                    Height = (uint)pageRect.height()
                 };
                 using (var image = new MagickImage(bmpData, settings))
                 {

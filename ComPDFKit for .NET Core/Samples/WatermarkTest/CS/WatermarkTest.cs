@@ -131,7 +131,7 @@ namespace WatermarkTest
             using (var image = new MagickImage("ComPDFKit_Logo.ico"))
             {
                 byte[] byteArray = image.ToByteArray(MagickFormat.Bgra);
-                watermark.SetImage(byteArray, image.Width, image.Height);
+                watermark.SetImage(byteArray, (int)image.Width, (int)image.Height);
             }
             watermark.SetPages("0-3");
             watermark.SetScale(2);

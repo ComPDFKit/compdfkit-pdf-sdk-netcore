@@ -6,9 +6,9 @@ bool statue = SDKLicenseHelper.LicenseVerify();
 #endregion
 
 #region Sample 1: Open Local File With Stream
-if (statue && File.Exists("PDF32000_2008.pdf"))
+if (statue && File.Exists("CommonFivePage.pdf"))
 {
-    FileStream fs = File.OpenRead("PDF32000_2008.pdf");
+    FileStream fs = File.OpenRead("CommonFivePage.pdf");
     CPDFDocument pdfDoc = CPDFDocument.InitWithStream(fs);
     if (pdfDoc != null)
     {
