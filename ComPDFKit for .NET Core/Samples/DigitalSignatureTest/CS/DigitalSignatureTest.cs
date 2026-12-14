@@ -258,7 +258,7 @@ namespace DigitalSignatureTest
         /// To verify the trustworthiness of a certificate, 
         /// you need to verify that all certificates in the certificate chain are trustworthy.
         /// 
-        /// In ComPDFKit，this progess is automatic.
+        /// In ComPDFKit, this process is automatic.
         /// You should call the "CPDFSignatureCertificate.CheckCertificateIsTrusted" first.
         /// then you can view the "CPDFSignatureCertificate.IsTrusted" property.
         /// </summary>

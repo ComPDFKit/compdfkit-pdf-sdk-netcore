@@ -3,13 +3,13 @@
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-        <TargetFrameworks>net6.0</TargetFrameworks>
+        <TargetFrameworks>net8.0</TargetFrameworks>
         <LangVersion>7.3</LangVersion>
         <Configurations>Release;Debug</Configurations>
         <Platforms>AnyCPU;x64</Platforms>
       
       <AssemblyName>Samples_ComPDFKit</AssemblyName>
-      <AssemblyVersion>3.0.0</AssemblyVersion>
+      <AssemblyVersion>3.2.0</AssemblyVersion>
       <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
       <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
     </PropertyGroup>
@@ -51,10 +51,8 @@
       <None Update="Logo.png">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
+      <PackageReference Include="System.Management" Version="10.0.10" />
       <Content Include="..\..\..\Lib\ComPDFKitNative.dll">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="..\..\..\Lib\ComPDFKitNative.dylib">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
       <Content Include="..\..\..\Lib\ComPDFKitNative.so">
@@ -65,7 +63,7 @@
 
     <ItemGroup>
       <Reference Include="ComPDFKit.NET">
-        <HintPath>..\..\..\Lib\net6.0\ComPDFKit.NET.dll</HintPath>
+        <HintPath>..\..\..\Lib\net8.0\ComPDFKit.NET.dll</HintPath>
       </Reference>
     </ItemGroup>
     <ItemGroup>

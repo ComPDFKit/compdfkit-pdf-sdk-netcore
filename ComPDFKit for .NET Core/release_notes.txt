@@ -1,3 +1,29 @@
+*** Release Date: Dec 14, 2026 ***
+Version 3.2.0
+- New Features
+1. Added PAdES baseline signatures (B-B, B-T, B-LT, B-LTA) in a single call, and LTV prolongation of signed PDFs.
+2. Added DSS/VRI management for long-term validation (CPDFLtvService).
+3. Added external signing for HSM and cloud services: container signing and two-phase signing (prepare / fill), including across processes.
+4. Added AWS KMS signing.
+5. Added RFC 3161 timestamps, document timestamps and an offline timestamp flow for isolated networks.
+6. Added signature validation with detailed reports, trust anchors and revocation checking.
+7. Signing, LTV and validation support encrypted PDFs.
+8. Digital signatures are available on Linux x64 (glibc 2.17 or later).
+9. Added PDF standard identification, conversion and validation for PDF/A, PDF/X, PDF/E, PDF/UA, PDF/VT and ZUGFeRD.
+10. Added document attachments, and polygon, polyline and file attachment annotations.
+
+- Enhancements
+1. Added net10.0 support.
+2. All public APIs now have XML documentation.
+3. License verification by XML file supports both online and offline licenses.
+
+- Bug Fixes
+1. Fixed signature strings being passed with the wrong encoding on Linux.
+2. Fixed the process terminating during license verification on Windows when System.Management.dll is missing.
+
+- Notes
+1. When referencing ComPDFKit.NET.dll directly, add the NuGet package System.Management to your project.
+
 *** Release Date: Aug 7, 2026 *** 
 Version 3.0.0
 - New Features

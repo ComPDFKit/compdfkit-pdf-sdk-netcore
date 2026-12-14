@@ -1,0 +1,7 @@
+# Used by BuildKit for Samples/LinuxDeploymentTest/Dockerfile only.
+# Keep local build output and licenses out of the image.
+**/bin
+**/obj
+**/Output
+**/*.xml.user
+Samples/license_key_dotnet.xml

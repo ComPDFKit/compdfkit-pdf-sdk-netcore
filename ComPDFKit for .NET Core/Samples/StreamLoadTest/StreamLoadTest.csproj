@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>3.0.0</AssemblyVersion>
+    <AssemblyVersion>3.2.0</AssemblyVersion>
     <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
     <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
   </PropertyGroup>
@@ -27,10 +27,8 @@
     <None Include="..\TestFile\CommonFivePage.pdf" Link="CommonFivePage.pdf">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <PackageReference Include="System.Management" Version="10.0.10" />
     <Content Include="..\..\Lib\ComPDFKitNative.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\..\Lib\ComPDFKitNative.dylib">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="..\..\Lib\ComPDFKitNative.so">
@@ -41,7 +39,7 @@
 
   <ItemGroup>
     <Reference Include="ComPDFKit.NET">
-      <HintPath>..\..\Lib\net6.0\ComPDFKit.NET.dll</HintPath>
+      <HintPath>..\..\Lib\net8.0\ComPDFKit.NET.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

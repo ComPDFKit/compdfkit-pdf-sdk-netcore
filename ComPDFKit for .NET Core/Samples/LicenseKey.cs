@@ -28,10 +28,16 @@ public static class SDKLicenseHelper
 
     public static bool LicenseVerify()
     {
+        // LoadNativeLibrary also records this application's assembly name (the license application ID),
+        // so call it from the application before LicenseVerify.
         if (!LoadNativeLibrary())
             return false;
 
-        LicenseErrorCode verifyResult = CPDFSDKVerifier.LicenseVerify(ParseLicenseXML(), false);
+        // Passing the XML file path handles both online and offline licenses (<type> in the file).
+        string licensePath = System.IO.Path.Combine(System.AppContext.BaseDirectory, "license_key_dotnet.xml");
+        if (!System.IO.File.Exists(licensePath))
+            licensePath = "license_key_dotnet.xml";
+        LicenseErrorCode verifyResult = CPDFSDKVerifier.LicenseVerify(licensePath);
         return (verifyResult == LicenseErrorCode.E_LICENSE_SUCCESS);
     }
 }
