@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
     <!-- Keep the same application identity as the SDK package's existing samples. -->
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>3.2.0</AssemblyVersion>
+    <Version>3.4.0</Version><AssemblyVersion>3.4.0</AssemblyVersion>
     <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0</TargetFramework>
     <LangVersion>7.3</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>

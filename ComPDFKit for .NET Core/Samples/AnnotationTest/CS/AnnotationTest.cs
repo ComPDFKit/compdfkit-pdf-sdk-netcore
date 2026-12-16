@@ -115,6 +115,9 @@ namespace AnnotationTest
             byte[] lineColor = { 255, 0, 0 };
             byte[] bgColor = { 0, 255, 0 };
 
+            CPDFBorderEffector borderEffect = new CPDFBorderEffector(
+                C_BORDER_TYPE.C_BORDER_TYPE_CLOUD, C_BORDER_INTENSITY.C_INTENSITY_TWO);
+
             // Square
             CPDFSquareAnnotation square = page.CreateAnnot(C_ANNOTATION_TYPE.C_ANNOTATION_SQUARE) as CPDFSquareAnnotation;
             square.SetRect(new CRect(10, 250, 200, 200));
@@ -123,6 +126,7 @@ namespace AnnotationTest
             square.SetTransparency(120);
             square.SetLineWidth(1);
             square.SetBorderStyle(C_BORDER_STYLE.BS_DASHDED, dashArray);
+            square.SetAnnotBorderEffector(borderEffect);
             square.UpdateAp();
 
             // Circle
@@ -133,6 +137,7 @@ namespace AnnotationTest
             circle.SetTransparency(120);
             circle.SetLineWidth(1);
             circle.SetBorderStyle(C_BORDER_STYLE.BS_DASHDED, dashArray);
+            circle.SetAnnotBorderEffect(borderEffect);
             circle.UpdateAp();
 
             // Line
@@ -263,6 +268,74 @@ namespace AnnotationTest
             stampAnnotation.UpdateAp();
         }
 
+        /// <summary>
+        /// Create polygon annotation
+        /// </summary>
+        /// <param name="document"></param>
+        static private void CreatePolygonAnnotation(CPDFDocument document)
+        {
+            CPDFPage page = document.PageAtIndex(0);
+            CPDFPolygonAnnotation polygon = page.CreateAnnot(C_ANNOTATION_TYPE.C_ANNOTATION_POLYGON) as CPDFPolygonAnnotation;
+            // The last vertex is connected back to the first; the rectangle is computed from the vertices.
+            polygon.SetPoints(new List<CPoint>
+            {
+                new CPoint(150, 450),
+                new CPoint(250, 450),
+                new CPoint(270, 520),
+                new CPoint(200, 570),
+                new CPoint(130, 520)
+            });
+            polygon.SetLineColor(new byte[] { 255, 0, 0 });
+            polygon.SetBgColor(new byte[] { 0, 255, 0 });
+            polygon.SetTransparency(128);
+            polygon.SetLineWidth(2);
+            polygon.SetBorderStyle(C_BORDER_STYLE.BS_SOLID, new float[0]);
+            polygon.UpdateAp();
+        }
+
+        /// <summary>
+        /// Create polyline annotation
+        /// </summary>
+        /// <param name="document"></param>
+        static private void CreatePolylineAnnotation(CPDFDocument document)
+        {
+            CPDFPage page = document.PageAtIndex(0);
+            CPDFPolylineAnnotation polyline = page.CreateAnnot(C_ANNOTATION_TYPE.C_ANNOTATION_POLYLINE) as CPDFPolylineAnnotation;
+            // The vertices are connected in order and the line stays open.
+            polyline.SetPoints(new List<CPoint>
+            {
+                new CPoint(300, 450),
+                new CPoint(350, 530),
+                new CPoint(400, 470),
+                new CPoint(450, 550)
+            });
+            // No line ending at the start, an open arrow at the end.
+            polyline.SetLineType(C_LINE_TYPE.LINETYPE_NONE, C_LINE_TYPE.LINETYPE_ARROW);
+            polyline.SetLineColor(new byte[] { 0, 0, 255 });
+            polyline.SetTransparency(255);
+            polyline.SetLineWidth(2);
+            polyline.SetBorderStyle(C_BORDER_STYLE.BS_DASHDED, new float[] { 4, 2 });
+            polyline.UpdateAp();
+        }
+
+        /// <summary>
+        /// Create file attachment annotation
+        /// </summary>
+        /// <param name="document"></param>
+        static private void CreateFileAttachmentAnnotation(CPDFDocument document)
+        {
+            CPDFPage page = document.PageAtIndex(0);
+            CPDFFileAttachmentAnnotation attachment = page.CreateAnnot(C_ANNOTATION_TYPE.C_ANNOTATION_FILEATTACHMENT) as CPDFFileAttachmentAnnotation;
+            // Embed the file; the second parameter is the name shown for the attachment.
+            attachment.SetFile("ComPDFKit.png", "ComPDFKit.png");
+            // The description can only be set after the file is embedded.
+            attachment.SetFileDescription("ComPDFKit logo");
+            // Icon: PushPin, Paperclip, Graph or Tag.
+            attachment.SetIconName("Paperclip");
+            attachment.SetRect(new CRect(500, 650, 520, 630));
+            attachment.UpdateAp();
+        }
+
         private static void CreateLinkAnnotation(CPDFDocument document)
         {
             CPDFPage page = document.PageAtIndex(0); 
@@ -284,11 +357,13 @@ namespace AnnotationTest
             CreateFreehandAnnotation(document);
             CreateShapeAnnotation(document);
             CreateNoteAnnotation(document);
-            CreateShapeAnnotation(document);
             CreateSoundAnnotation(document);
             CreateMarkupAnnotation(document);
             CreateStampAnnotation(document);
             CreateLinkAnnotation(document);
+            CreatePolygonAnnotation(document);
+            CreatePolylineAnnotation(document);
+            CreateFileAttachmentAnnotation(document);
             string path = Path.Combine(outputPath, "CreateAnnotsTest.pdf");
             if (!document.WriteToFilePath(path))
             {

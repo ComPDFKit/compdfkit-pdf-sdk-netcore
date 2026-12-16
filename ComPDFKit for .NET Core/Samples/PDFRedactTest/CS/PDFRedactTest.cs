@@ -38,6 +38,7 @@ namespace PDFRedactTest
                 Console.WriteLine("Redact failed.");
             }
 
+            document.Release();
             Console.WriteLine("--------------------");
             #endregion
 
@@ -54,6 +55,21 @@ namespace PDFRedactTest
             else
             {
                 Console.WriteLine("Erasure redaction failed.");
+            }
+
+            document2.Release();
+            Console.WriteLine("--------------------");
+            #endregion
+
+            #region FindAndRedactText
+            CPDFDocument document3 = CPDFDocument.InitWithFilePath("Text.pdf");
+            if (FindAndRedactText(document3))
+            {
+                Console.WriteLine("Find and redact text done.");
+            }
+            else
+            {
+                Console.WriteLine("Find and redact text failed.");
             }
 
             Console.WriteLine("--------------------");
@@ -107,7 +123,8 @@ namespace PDFRedactTest
 
             //Validation: try to get the text of the covered area
             string str = newDocument.PageAtIndex(0).GetTextPage().GetSelectText(new CPoint(60, 200), new CPoint(560, 250), new CPoint(0, 0));
-            Console.WriteLine("Text in the redacted area is: {0}", str); 
+            Console.WriteLine("Text in the redacted area is: {0}", str);
+            newDocument.Release();
             return true;
         }
 
@@ -153,8 +170,75 @@ namespace PDFRedactTest
             CPDFDocument newDocument = CPDFDocument.InitWithFilePath(path);
             string str = newDocument.PageAtIndex(0).GetTextPage().GetSelectText(new CPoint(300, 240), new CPoint(400, 300), new CPoint(0, 0));
             Console.WriteLine("Text in the erasure redacted area is: {0}", str);
+            newDocument.Release();
             
             return true;
+        }
+        /// <summary>
+        /// Find text by a regular expression, mark the matches and an extra area for redaction,
+        /// apply the marks, then reopen the saved file and verify that the text is gone.
+        /// </summary>
+        /// <param name="document">Regular document with some text</param>
+        /// <returns></returns>
+        static private bool FindAndRedactText(CPDFDocument document)
+        {
+            // 1. Find: four-digit years such as 1993. Finding does not change the document.
+            CPDFRedactSearchOptions options = new CPDFRedactSearchOptions
+            {
+                Mode = CPDFRedactTextMatchMode.Regex,
+                RuleId = "year"
+            };
+            string pattern = @"\b(19|20)\d{2}\b";
+            CPDFRedactSearchResult searchResult = document.FindTextForRedaction(pattern, options);
+            if (!searchResult.Success)
+            {
+                Console.WriteLine("Find failed: " + searchResult.Error);
+                document.Release();
+                return false;
+            }
+            Console.WriteLine("Matches found: {0}", searchResult.Matches.Count);
+
+            // 2. Mark: the matches you choose, plus any area of a page.
+            CPDFRedactMarkStyle style = new CPDFRedactMarkStyle
+            {
+                FillColor = new byte[] { 0, 0, 0 },
+                OutlineColor = new byte[] { 255, 0, 0 },
+                OverlayText = "REDACTED"
+            };
+            CPDFRedactMarkResult markResult = document.MarkTextForRedaction(searchResult.Matches, style);
+            Console.WriteLine("Redaction marks created: {0}", markResult.AnnotationsCreated);
+
+            document.AddRedactionRegion(new CPDFRedactRegion
+            {
+                PageIndex = 1,
+                Rect = new CRect(0, 100, 200, 0),
+                Style = style
+            });
+
+            // 3. Apply: removes the content under every redaction mark for good.
+            CPDFRedactApplyResult applyResult = document.ApplyMarkedRedactions();
+            if (!applyResult.Success)
+            {
+                Console.WriteLine("Apply failed on pages: " + string.Join(",", applyResult.FailedPages));
+                document.Release();
+                return false;
+            }
+
+            string path = Path.Combine(outputPath, "FindAndRedactTest.pdf");
+            bool saved = document.WriteToFilePath(path);
+            document.Release();
+            if (!saved)
+            {
+                return false;
+            }
+            Console.WriteLine("Browse the changed file in " + path);
+
+            // 4. Verify: reopen the saved file and search again.
+            CPDFDocument savedDocument = CPDFDocument.InitWithFilePath(path);
+            CPDFRedactVerificationResult verifyResult = savedDocument.VerifyNoTextForRedaction(pattern, options);
+            savedDocument.Release();
+            Console.WriteLine("No matching text left: {0}", verifyResult.Clean);
+            return verifyResult.Clean;
         }
     }
 }

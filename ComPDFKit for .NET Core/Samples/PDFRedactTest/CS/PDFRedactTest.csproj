@@ -2,13 +2,13 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <TargetFrameworks>net8.0</TargetFrameworks>
     <LangVersion>7.3</LangVersion>
     <Configurations>Release;Debug</Configurations>
     <Platforms>AnyCPU;x64</Platforms>
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>3.2.0</AssemblyVersion>
+    <Version>3.4.0</Version><AssemblyVersion>3.4.0</AssemblyVersion>
     <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
     <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
   </PropertyGroup>
@@ -22,6 +22,10 @@
     <ItemGroup>
       <Content Include="..\..\TestFile\CommonFivePage.pdf">
         <Link>CommonFivePage.pdf</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+      <Content Include="..\..\TestFile\Text.pdf">
+        <Link>Text.pdf</Link>
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
       <Content Include="..\..\ComPDFKit_Logo.ico">

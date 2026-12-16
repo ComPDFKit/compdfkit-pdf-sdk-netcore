@@ -16,7 +16,8 @@ namespace PDFATest
 
             SDKLicenseHelper.LicenseVerify();
 
-            CPDFDocument document = CPDFDocument.InitWithFilePath("CommonFivePage.pdf");
+            // Re-save a tagged document that already conforms to PDF/A-1a.
+            CPDFDocument document = CPDFDocument.InitWithFilePath("PDF-A-1a-Text.pdf");
 
             if (!Directory.Exists(outputPath))
             {
@@ -57,6 +58,27 @@ namespace PDFATest
             Console.WriteLine("--------------------");
             #endregion
 
+            // Only inspect files created in this run, never stale conversion results.
+            document = CPDFDocument.InitWithFilePath("CommonFivePage.pdf");
+            bool savedA2b = ConvertToPDFA2b(document);
+            document.Release();
+            if (savedA2b)
+            {
+                string path = Path.Combine(outputPath, "ConvertToPDFA2bTest.pdf");
+                GetStandardType(path);
+                Console.WriteLine("PDF/A-2b validation passed: " + ValidatePDFA2b(path));
+            }
+
+            document = CPDFDocument.InitWithFilePath("CommonFivePage.pdf");
+            bool savedX4 = ConvertToPDFX4(document);
+            document.Release();
+            if (savedX4)
+            {
+                string path = Path.Combine(outputPath, "ConvertToPDFX4Test.pdf");
+                GetStandardType(path);
+                Console.WriteLine("PDF/X-4 validation passed: " + ValidatePDFX4(path));
+            }
+
             Console.WriteLine("Done!");
             Console.WriteLine("--------------------");
 
@@ -72,6 +94,7 @@ namespace PDFATest
             string convertToPDFA1aPath = Path.Combine(outputPath, "ConvertToPDFA1aTest.pdf");
             if (!document.WritePDFAToFilePath(CPDFType.CPDFTypePDFA1a, convertToPDFA1aPath))
             {
+                Console.WriteLine("Failure reason: " + document.GetLastStandardConversionFailure());
                 return false;
             }
             Console.WriteLine("Browse the changed file in " + convertToPDFA1aPath);
@@ -87,11 +110,130 @@ namespace PDFATest
             string convertToPDFA1bPath = Path.Combine(outputPath, "ConvertToPDFA1bTest.pdf");
             if (!document.WritePDFAToFilePath(CPDFType.CPDFTypePDFA1b, convertToPDFA1bPath))
             {
+                Console.WriteLine("Failure reason: " + document.GetLastStandardConversionFailure());
                 return false;
             }
 
             Console.WriteLine("Browse the changed file in " + convertToPDFA1bPath);
             return true;
+        }
+
+        /// <summary>
+        /// Save PDF as PDFA2b
+        /// </summary>
+        /// <param name="document">Regular document</param>
+        static public bool ConvertToPDFA2b(CPDFDocument document)
+        {
+            string convertToPDFA2bPath = Path.Combine(outputPath, "ConvertToPDFA2bTest.pdf");
+            if (!document.WritePDFAToFilePath(CPDFType.CPDFTypePDFA2b, convertToPDFA2bPath))
+            {
+                Console.WriteLine("Failure reason: " + document.GetLastStandardConversionFailure());
+                return false;
+            }
+
+            Console.WriteLine("Browse the changed file in " + convertToPDFA2bPath);
+            return true;
+        }
+
+        /// <summary>
+        /// Save PDF as PDF/X-4 with WriteStandardPDFToFilePath
+        /// </summary>
+        /// <param name="document">Regular document</param>
+        static public bool ConvertToPDFX4(CPDFDocument document)
+        {
+            string convertToPDFX4Path = Path.Combine(outputPath, "ConvertToPDFX4Test.pdf");
+
+            CPDFStandardType standardType = new CPDFStandardType();
+            standardType.Format = CPDFStandardFormat.StandardPDFX;
+            // TypeNum is the PDF/X version number: 1 (PDF/X-1a), 3 or 4.
+            standardType.TypeNum = 4;
+
+            // An empty ICC path uses the CMYK profile shipped with the SDK (PDFA\CoatedFOGRA39.icc).
+            if (!document.WriteStandardPDFToFilePath(standardType, string.Empty, convertToPDFX4Path))
+            {
+                Console.WriteLine("Failure reason: " + document.GetLastStandardConversionFailure());
+                return false;
+            }
+
+            Console.WriteLine("Browse the changed file in " + convertToPDFX4Path);
+            return true;
+        }
+
+        /// <summary>
+        /// Read the standard declared by a document
+        /// </summary>
+        /// <param name="filePath">Document path</param>
+        static public void GetStandardType(string filePath)
+        {
+            CPDFDocument document = CPDFDocument.InitWithFilePath(filePath);
+            if (document == null)
+            {
+                Console.WriteLine("Open " + filePath + " failed.");
+                return;
+            }
+
+            CPDFStandardType standardType = document.GetPDFStandardType();
+            Console.WriteLine(Path.GetFileName(filePath) + ": " + standardType.Format
+                + ", TypeNum = " + standardType.TypeNum + ", Part = " + standardType.Type);
+            document.Release();
+        }
+
+        /// <summary>
+        /// Check whether a document conforms to PDF/A-2b
+        /// </summary>
+        /// <param name="filePath">Document path</param>
+        static public bool ValidatePDFA2b(string filePath)
+        {
+            CPDFDocument document = CPDFDocument.InitWithFilePath(filePath);
+            if (document == null)
+            {
+                return false;
+            }
+
+            CPDFValidationResult result = document.ValidatePDFStandard(CPDFType.CPDFTypePDFA2b);
+            Console.WriteLine("Detected type: " + result.DetectedPDFAType);
+            PrintIssues(result);
+            document.Release();
+            return result.Passed;
+        }
+
+        /// <summary>
+        /// Check whether a document conforms to PDF/X-4
+        /// </summary>
+        /// <param name="filePath">Document path</param>
+        static public bool ValidatePDFX4(string filePath)
+        {
+            CPDFDocument document = CPDFDocument.InitWithFilePath(filePath);
+            if (document == null)
+            {
+                return false;
+            }
+
+            CPDFValidationResult result = document.ValidatePDFX(CPDFPDFXType.PDFX4);
+            PrintIssues(result);
+            document.Release();
+            return result.Passed;
+        }
+
+        static private void PrintIssues(CPDFValidationResult result)
+        {
+            Console.WriteLine("Issue count: " + result.IssueCount);
+            if (result.Issues == null)
+            {
+                return;
+            }
+
+            // Print the first few issues only.
+            int printCount = Math.Min(result.Issues.Count, 5);
+            for (int i = 0; i < printCount; i++)
+            {
+                CPDFValidationIssue issue = result.Issues[i];
+                Console.WriteLine("  [" + issue.Severity + "] page " + issue.Page + ", " + issue.RuleId + ": " + issue.Message);
+            }
+            if (result.Issues.Count > printCount)
+            {
+                Console.WriteLine("  ...");
+            }
         }
     }
 }

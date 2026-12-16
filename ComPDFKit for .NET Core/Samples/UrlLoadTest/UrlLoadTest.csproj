@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     
     <AssemblyName>Samples_ComPDFKit</AssemblyName>
-    <AssemblyVersion>3.2.0</AssemblyVersion>
+    <Version>3.4.0</Version><AssemblyVersion>3.4.0</AssemblyVersion>
     <AssemblyCompany>PDF Technologies, Inc.</AssemblyCompany>
     <AssemblyCopyright>Copyright © 2014-2026 PDF Technologies, Inc. All Rights Reserved.</AssemblyCopyright>
   </PropertyGroup>
